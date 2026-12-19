@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mármol por metro cuadrado y trabajos a medida</title>
+  <meta name="description" content="Mármol Travertino, Blanco Carrara, Gris, Negro Marquina, Travertino Oro y Calacatta Gold por metro cuadrado, y trabajos a medida en Huancayo. Calcula tu precio en línea.">
+  <meta property="og:title" content="Mármol por metro cuadrado y trabajos a medida">
+  <meta property="og:description" content="Mármol Travertino, Blanco Carrara, Gris, Negro Marquina, Travertino Oro y Calacatta Gold por metro cuadrado, y trabajos a medida en Huancayo. Calcula tu precio en línea.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/compartir.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-linea="marmol">
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg>
+      <span data-empresa="nombre">Grupo Acces E.I.R.L.</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="computo.html">Cómputo</a>
+      <a href="marmol.html" aria-current="page">Mármol</a>
+      <a href="pedidos.html#entrega">Entregas</a>
+    </nav>
+    <a class="boton mi-pedido" href="pedidos.html">Mi pedido <span class="contador-pedido" data-contador hidden>0</span></a>
+  </header>
+
+  <main id="contenido">
+    <!-- La piedra que eliges cubre toda la cabecera -->
+    <section class="portada-marmol" id="piedra-fondo">
+      <div class="piedra-placa">
+        <h1>Elige tu mármol</h1>
+        <div class="muestrario" id="muestrario" role="group" aria-label="Tipos de piedra"></div>
+        <div aria-live="polite">
+          <p class="piedra-nombre" id="piedra-nombre"></p>
+          <p id="piedra-precio"></p>
+        </div>
+        <a class="boton boton-fuerte" id="piedra-enlace" href="#">Calcular mi medida</a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="catalogo-cabeza">
+        <h2>Planchas por metro cuadrado</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      </div>
+      <div class="catalogo" id="lista"></div>
+    </section>
+
+    <!-- TRABAJOS A MEDIDA: se llenan desde TRABAJOS en js/productos.js -->
+    <section class="seccion trabajos">
+      <div class="seccion-cabeza">
+        <h2>Trabajos que hicimos</h2>
+        <p>Esto es lo que se puede hacer con el mármol. Cada pieza se hace a tu medida: escríbenos y te damos el precio.</p>
+      </div>
+      <div class="catalogo" id="trabajos"></div>
+    </section>
+
+    <section class="seccion consejo">
+      <h2>Antes de medir</h2>
+      <div>
+        <p>Mide el largo y el ancho en metros, en la parte más larga y la más ancha. Si el espacio tiene forma de L, divídelo en dos rectángulos y agrega cada uno por separado.</p>
+        <p>El mármol es piedra natural: cada plancha tiene su propia veta, así que tu pieza será parecida a la foto, pero no idéntica.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-marca">
+      <p class="logo"><svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg><span data-empresa="nombre">Grupo Acces E.I.R.L.</span></p>
+      <p>Suministros de cómputo y piedra de mármol en Huancayo.</p>
+    </div>
+    <div>
+      <h2>Visítanos</h2>
+      <p data-empresa="direccion"></p>
+      <p data-empresa="horario"></p>
+    </div>
+    <div>
+      <h2>Escríbenos</h2>
+      <p><a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>Teléfono: <span data-empresa="telefono">954 002 901</span></p>
+      <p><a data-correo href="#"></a></p>
+    </div>
+    <div>
+      <h2>Comprar</h2>
+      <p><a href="computo.html">Cómputo</a></p>
+      <p><a href="marmol.html">Mármol</a></p>
+      <p><a href="pedidos.html">Hacer pedido</a></p>
+    </div>
+    <p class="pie-legal">© <span data-anio></span> <span data-empresa="nombre"></span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/nube-config.js"></script>
+  <script src="js/nube.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

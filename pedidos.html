@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacer pedido</title>
+  <meta name="description" content="Revisa tu pedido, mira dónde está la tienda y elige la entrega: recojo en tienda, envío local o envío regional.">
+  <meta property="og:title" content="Hacer pedido">
+  <meta property="og:description" content="Revisa tu pedido, mira dónde está la tienda y elige la entrega: recojo en tienda, envío local o envío regional.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/compartir.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg>
+      <span data-empresa="nombre">Grupo Acces E.I.R.L.</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="computo.html">Cómputo</a>
+      <a href="marmol.html">Mármol</a>
+      <a href="pedidos.html#entrega">Entregas</a>
+    </nav>
+    <a class="boton mi-pedido" href="pedidos.html">Mi pedido <span class="contador-pedido" data-contador hidden>0</span></a>
+  </header>
+
+  <main id="contenido">
+    <form class="compra" id="pedido" novalidate>
+      <div class="compra-pasos">
+        <h1>Haz tu pedido</h1>
+
+        <section class="paso">
+          <h2>1. Tus productos</h2>
+          <div id="con-productos"><ul class="lista-lineas" id="lineas"></ul></div>
+          <div id="sin-productos" class="vacio-pedido" hidden>
+            <p>Tu pedido todavía no tiene productos.</p>
+            <p class="botones"><a class="boton boton-linea" href="computo.html">Ver cómputo</a> <a class="boton boton-linea" href="marmol.html">Ver mármol</a></p>
+          </div>
+        </section>
+
+        <section class="paso" id="entrega">
+          <h2>2. La entrega</h2>
+          <div class="tienda">
+            <iframe id="mapa" title="Mapa con la ubicación de la tienda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="tienda-datos">
+              <h3>Aquí estamos</h3>
+              <p data-empresa="direccion"></p>
+              <p data-empresa="horario"></p>
+              <p>Teléfono: <span data-empresa="telefono"></span></p>
+              <a class="boton boton-linea" id="como-llegar" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </div>
+          <fieldset>
+            <legend>¿Cómo quieres recibirlo?</legend>
+            <div id="zonas"></div>
+            <p class="nota" id="aviso-peso" hidden>Tu pedido lleva mármol, por eso se aplica la tarifa de carga pesada.</p>
+          </fieldset>
+        </section>
+
+        <section class="paso">
+          <h2>3. Tus datos</h2>
+          <div class="campos">
+            <label class="campo">Nombre y apellido
+              <input name="nombre" autocomplete="name" aria-describedby="error-nombre">
+              <span class="error" id="error-nombre"></span>
+            </label>
+            <label class="campo">Celular
+              <input name="telefono" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="error-telefono">
+              <span class="error" id="error-telefono"></span>
+            </label>
+          </div>
+          <div class="campos" id="datos-direccion">
+            <label class="campo">Dirección de entrega
+              <input name="direccion" autocomplete="street-address" aria-describedby="error-direccion">
+              <span class="error" id="error-direccion"></span>
+            </label>
+            <label class="campo">Distrito, ciudad o referencia
+              <input name="referencia">
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="compra-ticket" aria-label="Resumen del pedido">
+        <div class="ticket-fijo">
+          <div class="ticket" id="ticket" aria-live="polite"></div>
+          <button class="boton boton-fuerte" id="continuar" type="submit">Ir a pagar</button>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-marca">
+      <p class="logo"><svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg><span data-empresa="nombre">Grupo Acces E.I.R.L.</span></p>
+      <p>Suministros de cómputo y piedra de mármol en Huancayo.</p>
+    </div>
+    <div>
+      <h2>Visítanos</h2>
+      <p data-empresa="direccion"></p>
+      <p data-empresa="horario"></p>
+    </div>
+    <div>
+      <h2>Escríbenos</h2>
+      <p><a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>Teléfono: <span data-empresa="telefono">954 002 901</span></p>
+      <p><a data-correo href="#"></a></p>
+    </div>
+    <div>
+      <h2>Comprar</h2>
+      <p><a href="computo.html">Cómputo</a></p>
+      <p><a href="marmol.html">Mármol</a></p>
+      <p><a href="pedidos.html">Hacer pedido</a></p>
+    </div>
+    <p class="pie-legal">© <span data-anio></span> <span data-empresa="nombre"></span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/nube-config.js"></script>
+  <script src="js/nube.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

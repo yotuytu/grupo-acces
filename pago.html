@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagar</title>
+  <meta name="description" content="Elige pagar con QR o contra entrega y confirma tu pedido.">
+  <meta property="og:title" content="Pagar">
+  <meta property="og:description" content="Elige pagar con QR o contra entrega y confirma tu pedido.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/compartir.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg>
+      <span data-empresa="nombre">Grupo Acces E.I.R.L.</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="computo.html">Cómputo</a>
+      <a href="marmol.html">Mármol</a>
+      <a href="pedidos.html#entrega">Entregas</a>
+    </nav>
+    <a class="boton mi-pedido" href="pedidos.html">Mi pedido <span class="contador-pedido" data-contador hidden>0</span></a>
+  </header>
+
+  <main id="contenido">
+    <section class="vacio" id="falta" hidden>
+      <h1>Falta completar tu pedido</h1>
+      <p id="falta-texto"></p>
+      <p><a class="boton boton-fuerte" href="pedidos.html">Ir a mi pedido</a></p>
+    </section>
+
+    <!-- CAJA -->
+    <div id="caja" hidden>
+      <form class="compra" id="pago" novalidate>
+        <div class="compra-pasos">
+          <h1>Paga tu pedido</h1>
+          <p class="monto">Total a pagar <strong data-total></strong></p>
+
+          <fieldset class="metodos">
+            <legend>¿Cómo quieres pagar?</legend>
+            <label class="metodo"><input type="radio" name="metodo" value="qr" checked><span><b>Con QR</b>Pagas ahora desde tu celular</span></label>
+            <label class="metodo"><input type="radio" name="metodo" value="entrega"><span><b>Contra entrega</b>Pagas <span id="momento"></span></span></label>
+          </fieldset>
+
+          <section class="panel-pago" id="panel-qr">
+            <img id="qr" alt="Código QR para pagar" width="300" height="300">
+            <div>
+              <ol class="instrucciones">
+                <li>Abre <span id="qr-apps"></span> y escanea el código.</li>
+                <li>Paga <b data-total></b> a nombre de <b id="qr-titular"></b>.</li>
+                <li>En el mensaje del pago escribe tu código de pedido: <b data-codigo></b>.</li>
+              </ol>
+              <label class="campo">Número de operación
+                <input name="operacion" inputmode="numeric" autocomplete="off" aria-describedby="error-operacion">
+                <span class="error" id="error-operacion"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-pago" id="panel-entrega" hidden>
+            <fieldset class="formas">
+              <legend>¿Con qué vas a pagar?</legend>
+              <label><input type="radio" name="forma" value="efectivo" checked> Efectivo</label>
+              <label><input type="radio" name="forma" value="tarjeta"> Tarjeta</label>
+            </fieldset>
+            <label class="campo campo-corto" id="campo-billete">¿Con cuánto vas a pagar?
+              <input name="billete" type="number" inputmode="decimal" min="0" step="0.1">
+              <span class="ayuda" id="vuelto"></span>
+            </label>
+          </section>
+
+          <section class="paso">
+            <h2>Datos de la entrega</h2>
+            <dl class="ficha" id="resumen-entrega"></dl>
+            <p><a href="pedidos.html">Cambiar productos o entrega</a></p>
+          </section>
+        </div>
+
+        <aside class="compra-ticket" aria-label="Resumen del pedido">
+          <div class="ticket-fijo">
+            <div class="ticket" id="ticket"></div>
+            <button class="boton boton-fuerte" type="submit">Confirmar por WhatsApp</button>
+          </div>
+        </aside>
+      </form>
+    </div>
+
+    <!-- PEDIDO CONFIRMADO -->
+    <section class="listo" id="listo" hidden>
+      <div>
+        <h1 tabindex="-1">Envía el mensaje y listo</h1>
+        <p>Abrimos WhatsApp con tu pedido ya escrito. Solo falta que presiones enviar para que nos llegue.</p>
+        <p class="botones"><a class="boton boton-fuerte" id="abrir-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a> <button class="boton boton-linea" id="imprimir" type="button">Imprimir ticket</button></p>
+        <p><a href="index.html">Volver a la tienda</a></p>
+      </div>
+      <div class="rollo-ticket">
+        <div class="rollo" aria-hidden="true"></div>
+        <div class="ticket" id="ticket-final"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-marca">
+      <p class="logo"><svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M27 0h17v24H27z" fill="currentColor"/></svg><span data-empresa="nombre">Grupo Acces E.I.R.L.</span></p>
+      <p>Suministros de cómputo y piedra de mármol en Huancayo.</p>
+    </div>
+    <div>
+      <h2>Visítanos</h2>
+      <p data-empresa="direccion"></p>
+      <p data-empresa="horario"></p>
+    </div>
+    <div>
+      <h2>Escríbenos</h2>
+      <p><a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>Teléfono: <span data-empresa="telefono">954 002 901</span></p>
+      <p><a data-correo href="#"></a></p>
+    </div>
+    <div>
+      <h2>Comprar</h2>
+      <p><a href="computo.html">Cómputo</a></p>
+      <p><a href="marmol.html">Mármol</a></p>
+      <p><a href="pedidos.html">Hacer pedido</a></p>
+    </div>
+    <p class="pie-legal">© <span data-anio></span> <span data-empresa="nombre"></span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/nube-config.js"></script>
+  <script src="js/nube.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pago.js"></script>
+</body>
+</html>
