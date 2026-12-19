@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" font-family="Archivo, Arial, sans-serif" text-anchor="middle">
+  <path d="M0 0h300v300H0z" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="12"><path d="M26 92V26h66M208 26h66v66M274 208v66h-66M92 274H26v-66"/></g>
+  <text x="150" y="140" font-size="30" font-weight="800">Aquí va</text>
+  <text x="150" y="174" font-size="30" font-weight="800">tu código QR</text>
+  <text x="150" y="206" font-size="15" fill="#55595d">Cámbialo en js/config.js</text>
+</svg>
