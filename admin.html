@@ -12,6 +12,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/panel-192.png">
+  <script>
+    // Aplica el tema guardado antes de pintar, para que no parpadee
+    try { var t = JSON.parse(localStorage.getItem("panel_tema")) || "auto"; if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro"; document.documentElement.dataset.tema = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
