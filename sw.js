@@ -1,6 +1,6 @@
 /* Service worker del panel: deja abrir la app aunque no haya internet.
    Solo toca los archivos del panel; la tienda pública no se ve afectada. */
-const VERSION = "panel-v2";
+const VERSION = "panel-v3";
 const ARCHIVOS = [
   "admin.html", "css/admin.css", "js/admin.js", "js/config.js", "js/productos.js", "js/nube-config.js",
   "fonts/archivo.woff2", "img/icono.svg", "img/panel-192.png"
