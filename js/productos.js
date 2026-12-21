@@ -10,6 +10,10 @@
    pideModelo: true pide el modelo de la impresora antes de agregar
    fondo:      color que se ve detrás de la foto
    destacado:  true lo muestra en la portada
+   precio: null  muestra "Precio a consultar" y el cliente pide por WhatsApp
+   lema:       frase corta debajo del nombre
+   medidas:    [["Grosor", "1 cm"], ...] se muestran como etiquetas
+   opciones:   lo que elige el cliente (acabado, color) con sus fotos
    ===================================================================== */
 
 const PRODUCTOS = [
@@ -374,46 +378,43 @@ const PRODUCTOS = [
 
   /* ---------- MÁRMOL ---------- */
   {
-    id: "marmol-travertino", linea: "marmol", grupo: "Travertino",
-    nombre: "Mármol Travertino", precio: 140, unidad: "m²",
-    imagen: "img/travertino.webp", textura: "img/textura-travertino.webp", fondo: "#b9bdc2", destacado: true,
-    descripcion: "Acabado natural elegante, ideal para pisos y paredes interiores. Es una piedra de tono crema con bandas naturales y pequeños poros que le dan calidez.",
-    ficha: { "Formato": "60 × 60 cm", "Acabado": "Pulido", "Uso": "Pisos y paredes interiores", "Servicio": "Instalación profesional y asesoría gratis" }
+    id: "piedra-marmol-blanca", linea: "marmol", grupo: "Blanca",
+    nombre: "Piedra de mármol blanca", lema: "Blanco natural con vetas suaves, pulida o sin pulir",
+    precio: null, unidad: "pieza",
+    imagen: "img/piedra-blanca.webp", textura: "img/textura-piedra-blanca.webp", fondo: "#e6e9ec", destacado: true,
+    medidas: [["Grosor", "1 cm"], ["Largo", "de 70 a 90 cm aprox."]],
+    opciones: [{ nombre: "Acabado", valores: [
+      { valor: "Pulido", nota: "Con brillo, resalta la veta", fotos: ["img/piedra-blanca-pulida-1.webp", "img/piedra-blanca-pulida-2.webp"] },
+      { valor: "Sin pulir", nota: "Mate y natural, sin brillo", fotos: ["img/piedra-blanca-sin-pulir-1.webp", "img/piedra-blanca-sin-pulir-2.webp"] }
+    ] }],
+    descripcion: "Piezas de mármol blanco de 1 cm de grosor, con vetas grises suaves. Las tenemos pulidas, con brillo, y sin pulir, con un acabado mate y natural. Cada piedra es única: la veta y el largo exacto cambian de una pieza a otra.",
+    ficha: { "Color": "Blanco con vetas grises", "Grosor": "1 cm", "Largo": "De 70 a 90 cm aproximadamente", "Acabado": "Pulido o sin pulir", "Se vende": "Por pieza" }
   },
   {
-    id: "marmol-carrara", linea: "marmol", grupo: "Blanco",
-    nombre: "Mármol Blanco Carrara", precio: 130, unidad: "m²",
-    imagen: "img/carrara.webp", textura: "img/textura-carrara.webp", fondo: "#a9afb5", destacado: false,
-    descripcion: "Blanco puro con vetas grises, perfecto para cocinas y baños modernos. Su nombre viene de Carrara, en Italia, de donde sale este tipo de mármol.",
-    ficha: { "Formato": "80 × 80 cm", "Acabado": "Brillante", "Uso": "Cocinas, baños, pisos y muros", "Servicio": "Instalación profesional y asesoría gratis" }
+    id: "piedra-marmol-gris", linea: "marmol", grupo: "Gris",
+    nombre: "Piedra de mármol gris", lema: "Gris claro con vetas, en piezas largas",
+    precio: null, unidad: "pieza",
+    imagen: "img/piedra-gris.webp", textura: "img/textura-piedra-gris.webp", fondo: "#e6e9ec", destacado: true,
+    medidas: [["Grosor", "1 cm"], ["Largo", "de 1 m a 1.30 m aprox."]],
+    opciones: [{ nombre: "Acabado", valores: [
+      { valor: "Pulido", nota: "Con brillo, resalta la veta", fotos: ["img/piedra-gris-pulida-1.webp", "img/piedra-gris-pulida-2.webp"] },
+      { valor: "Sin pulir", nota: "Mate y natural, sin brillo", fotos: ["img/piedra-gris-sin-pulir.webp"] }
+    ] }],
+    descripcion: "Mármol de tono gris claro con vetas, en piezas largas de 1 cm de grosor: desde 1 m hasta 1.30 m de largo aproximadamente. Lo tenemos pulido y sin pulir. Cada pieza tiene su propia veta, así que la tuya será parecida a la foto, pero no idéntica.",
+    ficha: { "Color": "Gris claro con vetas", "Grosor": "1 cm", "Largo": "De 1 m a 1.30 m aproximadamente", "Acabado": "Pulido o sin pulir", "Se vende": "Por pieza" }
   },
   {
-    id: "marmol-gris", linea: "marmol", grupo: "Gris",
-    nombre: "Mármol Gris Benaute", precio: 160, unidad: "m²",
-    imagen: "img/gris.webp", textura: "img/textura-gris.webp", fondo: "#dfe2e4", destacado: false,
-    descripcion: "Nuevo. Tono gris sofisticado con vetas oscuras, ideal para espacios contemporáneos. Su acabado mate no brilla y disimula mejor las huellas.",
-    ficha: { "Formato": "60 × 60 cm", "Acabado": "Mate", "Uso": "Pisos, muros y espacios modernos", "Servicio": "Instalación profesional y asesoría gratis" }
-  },
-  {
-    id: "marmol-marquina", linea: "marmol", grupo: "Negro",
-    nombre: "Mármol Negro Marquina", precio: 195, unidad: "m²",
-    imagen: "img/marquina.webp", textura: "img/textura-marquina.webp", fondo: "#dfe2e4", destacado: true,
-    descripcion: "Negro intenso con vetas blancas: máxima elegancia y exclusividad. Su nombre viene de Markina, en el País Vasco (España). Luce muy bien en barras, baños y recepciones.",
-    ficha: { "Formato": "80 × 80 cm", "Acabado": "Pulido", "Uso": "Barras, baños, recepciones y pisos", "Servicio": "Instalación profesional y asesoría gratis" }
-  },
-  {
-    id: "marmol-travertino-oro", linea: "marmol", grupo: "Travertino",
-    nombre: "Travertino Oro", precio: 155, unidad: "m²",
-    imagen: "img/travertino-oro.webp", textura: "img/textura-travertino-oro.webp", fondo: "#b9bdc2", destacado: false,
-    descripcion: "Travertino de tonos dorados cálidos, perfecto para fachadas y áreas exteriores.",
-    ficha: { "Formato": "40 × 40 cm", "Acabado": "Natural, para exterior", "Uso": "Fachadas, terrazas y áreas exteriores", "Servicio": "Instalación profesional y asesoría gratis" }
-  },
-  {
-    id: "marmol-calacatta", linea: "marmol", grupo: "Blanco",
-    nombre: "Mármol Calacatta Gold", precio: 220, unidad: "m²",
-    imagen: "img/calacatta.webp", textura: "img/textura-calacatta.webp", fondo: "#b9bdc2", destacado: true,
-    descripcion: "Blanco con vetas doradas dramáticas, el más exclusivo. El Calacatta también es un mármol italiano, más escaso que el Carrara, y se reconoce por su fondo muy blanco y sus vetas marcadas.",
-    ficha: { "Formato": "120 × 60 cm", "Acabado": "Ultra brillante", "Uso": "Encimeras, muros principales y pisos", "Servicio": "Instalación profesional y asesoría gratis" }
+    id: "piedra-marmol-gruesa", linea: "marmol", grupo: "Gruesa",
+    nombre: "Piedra de mármol gruesa", lema: "Nuestra piedra más gruesa, en gris o blanco",
+    precio: null, unidad: "pieza",
+    imagen: "img/piedra-gruesa.webp", textura: "img/textura-piedra-gruesa.webp", fondo: "#e6e9ec", destacado: true,
+    medidas: [["Grosor", "de 1 a 2 cm"], ["Largo", "de 65 a 86 cm aprox."]],
+    opciones: [{ nombre: "Color", valores: [
+      { valor: "Gris", nota: "Fondo claro con vetas grises", fotos: ["img/piedra-gruesa-1.webp", "img/piedra-gruesa-2.webp"] },
+      { valor: "Blanco", nota: "Fondo blanco más limpio", fotos: ["img/piedra-gruesa-3.webp"] }
+    ] }],
+    descripcion: "La piedra con más cuerpo de nuestro catálogo: de 1 a 2 cm de grosor y de 65 a 86 cm de largo aproximadamente. La tenemos en color gris y en color blanco. Cuéntanos qué color y cuántas piezas necesitas.",
+    ficha: { "Color": "Gris o blanco", "Grosor": "De 1 a 2 cm", "Largo": "De 65 a 86 cm aproximadamente", "Se vende": "Por pieza" }
   }
 ];
 

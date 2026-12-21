@@ -152,7 +152,8 @@
   const agotado = (p) => typeof p.stock === "number" && p.stock <= 0;
   const poco = (p) => typeof p.stock === "number" && p.stock > 0 && p.stock <= D.umbral;
   const enOferta = (p) => p.oferta > 0 && p.oferta < p.precio;
-  const precioVenta = (p) => (enOferta(p) ? p.oferta : p.precio);
+  const sinPrecio = (p) => !(Number(p.precio) > 0);
+  const precioVenta = (p) => (sinPrecio(p) ? 0 : enOferta(p) ? p.oferta : p.precio);
   const buscarP = (id) => lista().find((p) => p.id === id);
   const parche = (o, patch) => { for (const k in patch) { if (patch[k] === undefined) delete o[k]; else o[k] = patch[k]; } };
   function setProd(id, patch) {
@@ -397,7 +398,7 @@
               <span class="dentro"><b>Cómputo</b><span>${comp.length} productos</span>${agComp ? `<span class="alerta">${agComp} agotado${agComp > 1 ? "s" : ""}</span>` : ""}</span>
             </button>
             <button type="button" class="linea-tile marmol" data-act="ir-seccion" data-linea="marmol">
-              <span class="dentro"><b>Mármol</b><span>${marm.length} planchas y ${nTrab} trabajos</span>${agMarm ? `<span class="alerta">${agMarm} agotado${agMarm > 1 ? "s" : ""}</span>` : ""}</span>
+              <span class="dentro"><b>Mármol</b><span>${marm.length} piedras y ${nTrab} trabajos</span>${agMarm ? `<span class="alerta">${agMarm} agotado${agMarm > 1 ? "s" : ""}</span>` : ""}</span>
             </button>
           </div>
 
@@ -442,7 +443,7 @@
     const nAg = prods.filter((p) => activo(p) && agotado(p)).length;
     const textoBanner = ln === "computo"
       ? `${prods.length} productos en ${grupos.length} categorías${nAg ? `. ${nAg} agotado${nAg > 1 ? "s" : ""}` : ""}`
-      : `${prods.length} planchas en ${grupos.length} categorías y ${trabajosActuales().length} trabajos a medida`;
+      : `${prods.length} piedras en ${grupos.length} categorías y ${trabajosActuales().length} trabajos a medida`;
     return `
       <div class="${ln}-sec" style="display:grid;gap:1rem">
         <div class="banner ${ln}">
@@ -520,11 +521,11 @@
       if (p.destacado) et.push('<span class="etiqueta ok">En portada</span>');
     }
     const m2 = p.unidad === "m²";
-    const precio = enOferta(p) ? `<s>${money(p.precio)}</s>${money(p.oferta)}` : money(p.precio);
+    const precio = sinPrecio(p) ? "A consultar" : enOferta(p) ? `<s>${money(p.precio)}</s>${money(p.oferta)}` : money(p.precio);
     return `
       <div class="prod ${activo(p) && !p.eliminado ? "" : "off"}" data-id="${esc(p.id)}">
         <img class="foto" src="${esc(p.imagen)}" alt="" loading="lazy" style="background:${esc(p.fondo || "#fff")}">
-        <button type="button" class="info" data-act="editar" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><span class="precio">${precio} <small>${m2 ? "por m²" : esc(p.unidad)}</small></span>${et.length ? `<span class="etiquetas">${et.join("")}</span>` : ""}</button>
+        <button type="button" class="info" data-act="editar" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><span class="precio">${precio} ${sinPrecio(p) ? "" : `<small>${m2 ? "por m²" : esc(p.unidad)}</small>`}</span>${et.length ? `<span class="etiquetas">${et.join("")}</span>` : ""}</button>
         ${p.eliminado ? `<button class="btn chico" data-act="restaurar" data-id="${esc(p.id)}">Restaurar</button>` : `<label class="sw"><input type="checkbox" data-act="toggle" data-id="${esc(p.id)}" ${activo(p) ? "checked" : ""} aria-label="Mostrar ${esc(p.nombre)} en la página"><i></i></label>`}
         ${p.eliminado ? "" : `<div class="abajo"><span class="nota">${m2 ? "Stock (m²)" : "Stock"}</span>
           <div class="stepper"><button type="button" data-act="menos" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button><input type="number" inputmode="numeric" min="0" step="any" data-act="stock" data-id="${esc(p.id)}" value="${typeof p.stock === "number" ? p.stock : ""}" placeholder="∞" aria-label="Stock de ${esc(p.nombre)}"><button type="button" data-act="mas" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></div></div>`}
@@ -651,11 +652,11 @@
     const existente = id ? buscarP(id) : null;
     const nuevo = !existente;
     const ln0 = existente ? existente.linea : (preset.linea || seccion);
-    const p = existente || { id: "", nombre: "", linea: ln0, grupo: preset.grupo || "", precio: "", unidad: ln0 === "marmol" ? "m²" : "unidad", descripcion: "", ficha: {}, imagen: "img/icono.svg", fondo: "#ffffff" };
+    const p = existente || { id: "", nombre: "", linea: ln0, grupo: preset.grupo || "", precio: "", unidad: ln0 === "marmol" ? "pieza" : "unidad", descripcion: "", ficha: {}, imagen: "img/icono.svg", fondo: "#ffffff" };
     let foto = p.imagen;
     const controla = typeof p.stock === "number";
     const fichaTxt = Object.entries(p.ficha || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
-    const unidades = (ln) => [...new Set((ln === "marmol" ? ["m²", "pieza", "unidad"] : ["unidad", "cartucho", "caja", "botella de 70 ml", "paquete"]).concat(lista().filter((x) => x.linea === ln).map((x) => x.unidad)))];
+    const unidades = (ln) => [...new Set((ln === "marmol" ? ["pieza", "m²", "unidad"] : ["unidad", "cartucho", "caja", "botella de 70 ml", "paquete"]).concat(lista().filter((x) => x.linea === ln).map((x) => x.unidad)))];
     const titulo = nuevo ? (preset.grupo ? `Nuevo producto en ${preset.grupo}` : preset.nuevaCat ? "Nueva categoría" : `Nuevo producto de ${LINEAS[ln0].toLowerCase()}`) : "Editar producto";
 
     hoja(titulo, `
@@ -665,12 +666,12 @@
         <label class="campo">Nombre del producto<input name="nombre" value="${esc(p.nombre)}" required maxlength="90"></label>
         <div class="fila2">
           <label class="campo">Sección<select name="linea" ${nuevo ? "" : "disabled"}><option value="computo" ${p.linea === "computo" ? "selected" : ""}>Cómputo</option><option value="marmol" ${p.linea === "marmol" ? "selected" : ""}>Mármol</option></select></label>
-          <label class="campo">Categoría<input name="grupo" id="campo-grupo" list="l-grupos" value="${esc(p.grupo)}" placeholder="${ln0 === "marmol" ? "Blanco, Gris…" : "Tóner, Tinta…"}" required></label>
+          <label class="campo">Categoría<input name="grupo" id="campo-grupo" list="l-grupos" value="${esc(p.grupo)}" placeholder="${ln0 === "marmol" ? "Blanca, Gris…" : "Tóner, Tinta…"}" required></label>
         </div>
         ${preset.nuevaCat ? '<p class="nota" style="margin-top:-.4rem">Escribe el nombre de la categoría nueva. Se crea al guardar este primer producto.</p>' : ""}
         <datalist id="l-grupos"></datalist>
         <div class="fila2">
-          <label class="campo">Precio (S/)<input name="precio" type="number" step="0.01" min="0" inputmode="decimal" value="${p.precio}" required></label>
+          <label class="campo">Precio (S/)<input name="precio" type="number" step="0.01" min="0" inputmode="decimal" value="${p.precio ?? ""}" placeholder="A consultar"></label>
           <label class="campo">Precio de oferta<input name="oferta" type="number" step="0.01" min="0" inputmode="decimal" value="${p.oferta || ""}" placeholder="Opcional"></label>
         </div>
         <div class="fila2">
@@ -678,7 +679,7 @@
           <label class="campo">Se vende por<input name="unidad" list="l-unidades" value="${esc(p.unidad)}"></label>
         </div>
         <datalist id="l-unidades"></datalist>
-        <p class="nota" style="margin-top:-.4rem">Deja el stock vacío si no quieres controlarlo. Con 0 sale “Agotado”. Para planchas de mármol usa “m²” y se activa la calculadora de medidas.</p>
+        <p class="nota" style="margin-top:-.4rem">Si dejas el precio vacío, en tu página sale “Precio a consultar” y el cliente te pide por WhatsApp. Deja el stock vacío si no quieres controlarlo; con 0 sale “Agotado”. “m²” activa la calculadora de medidas.</p>
         <label class="campo">Descripción<textarea name="descripcion">${esc(p.descripcion)}</textarea></label>
         <label class="campo">Detalles (uno por línea, así: Marca: Epson)<textarea name="ficha" placeholder="Marca: Epson&#10;Color: Negro">${esc(fichaTxt)}</textarea></label>
         <div class="chk"><span>Mostrar en la página<small>Apágalo para ocultarlo sin borrarlo</small></span><label class="sw"><input type="checkbox" name="activo" ${activo(p) ? "checked" : ""}><i></i></label></div>
@@ -701,7 +702,7 @@
         const pa = $("#pastilla", h); pa.className = "pastilla " + ln; pa.innerHTML = `${ln === "computo" ? CMYK : '<span class="punto-veta"></span>'} <span>${LINEAS[ln]}</span>`;
       };
       actualizarLinea();
-      f.linea.addEventListener("change", () => { if (nuevo && !f.unidad.value || ["unidad", "m²"].includes(f.unidad.value)) f.unidad.value = f.linea.value === "marmol" ? "m²" : "unidad"; actualizarLinea(); });
+      f.linea.addEventListener("change", () => { if (nuevo && !f.unidad.value || ["unidad", "m²"].includes(f.unidad.value)) f.unidad.value = f.linea.value === "marmol" ? "pieza" : "unidad"; actualizarLinea(); });
       if (preset.nuevaCat) setTimeout(() => $("#campo-grupo", h).focus(), 250);
       else if (nuevo) setTimeout(() => f.nombre.focus(), 250);
 
@@ -715,8 +716,9 @@
         const nombre = v("nombre").value.trim(), precio = num(v("precio").value), grupo = v("grupo").value.trim();
         if (!nombre) { $("#e-prod", h).textContent = "Escribe el nombre."; return; }
         if (!grupo) { $("#e-prod", h).textContent = "Escribe la categoría."; return; }
-        if (!(precio >= 0) || v("precio").value === "") { $("#e-prod", h).textContent = "Escribe un precio válido."; return; }
-        const oferta = v("oferta").value === "" ? undefined : num(v("oferta").value);
+        const consultar = v("precio").value === "";
+        if (!consultar && !(precio >= 0)) { $("#e-prod", h).textContent = "Escribe un precio válido o déjalo vacío para “A consultar”."; return; }
+        const oferta = consultar || v("oferta").value === "" ? undefined : num(v("oferta").value);
         if (oferta !== undefined && !(oferta >= 0 && oferta < precio)) { $("#e-prod", h).textContent = "La oferta debe ser menor que el precio."; return; }
         const stock = v("stock").value === "" ? undefined : Math.max(0, num(v("stock").value));
         if (stock !== undefined && Number.isNaN(stock)) { $("#e-prod", h).textContent = "El stock debe ser un número."; return; }
@@ -724,7 +726,7 @@
         v("ficha").value.split("\n").forEach((l) => { const i = l.indexOf(":"); if (i > 0 && l.slice(i + 1).trim()) ficha[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
         const ln = nuevo ? v("linea").value : p.linea;
         const datos = {
-          nombre, precio: red(precio), oferta: oferta ? red(oferta) : undefined, stock, grupo,
+          nombre, precio: consultar ? null : red(precio), oferta: oferta ? red(oferta) : undefined, stock, grupo,
           unidad: v("unidad").value.trim() || "unidad", descripcion: v("descripcion").value.trim(), ficha, imagen: foto,
           activo: v("activo").checked ? undefined : false, destacado: v("destacado").checked,
           pideModelo: ln === "computo" && v("pideModelo").checked ? true : undefined
@@ -845,7 +847,7 @@
         <button class="btn fuerte ancho" type="submit">Aplicar</button>
       </form>`, (h, cerrar) => {
       const f = $("#f-precios", h);
-      const afectados = () => vivos().filter((p) => {
+      const afectados = () => vivos().filter((p) => !sinPrecio(p)).filter((p) => {
         const a = f.ambito.value;
         if (a === "todos") return true;
         if (a.startsWith("l:")) return p.linea === a.slice(2);
@@ -859,7 +861,7 @@
         if (Number.isNaN(pct) || pct <= -100) return;
         const l = afectados();
         if (!confirm(`¿Cambiar el precio de ${l.length} productos en ${pct} %?`)) return;
-        l.forEach((p) => setProd(p.id, { precio: red(p.precio * (1 + pct / 100)), oferta: p.oferta ? red(p.oferta * (1 + pct / 100)) : undefined }));
+        l.filter((p) => !sinPrecio(p)).forEach((p) => setProd(p.id, { precio: red(p.precio * (1 + pct / 100)), oferta: p.oferta ? red(p.oferta * (1 + pct / 100)) : undefined }));
         cerrar(); render(); await guardar("Precios actualizados");
       });
     });

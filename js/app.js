@@ -17,7 +17,10 @@ const dinero = (n) => `${EMPRESA.moneda} ${n.toLocaleString("en-US", { minimumFr
 // Mantiene juntos el número y su medida: "80 mm" no se parte en dos líneas
 const juntar = (texto) => texto.replace(/ (mm|m²|m)(?=$|[ <])/g, "\u00a0$1");
 const buscarProducto = (id) => PRODUCTOS.find((p) => p.id === id);
-const precioDesde = (lista) => Math.min(...lista.map((p) => p.precio));
+// Productos sin precio (por ejemplo, la piedra de mármol) se piden por WhatsApp
+const sinPrecio = (p) => !(Number(p.precio) > 0);
+const conPrecio = (lista) => lista.filter((p) => !sinPrecio(p));
+const precioDesde = (lista) => Math.min(...conPrecio(lista).map((p) => p.precio));
 
 /* ---------- Guardar datos en el navegador ---------- */
 const memoria = {
@@ -37,7 +40,7 @@ const memoria = {
    impresora o las medidas del mármol, y separa líneas del mismo producto. */
 const carrito = {
   lineas() {
-    return memoria.leer("carrito", []).filter((l) => buscarProducto(l.id) && !buscarProducto(l.id).agotado && l.cantidad > 0);
+    return memoria.leer("carrito", []).filter((l) => buscarProducto(l.id) && !buscarProducto(l.id).agotado && !sinPrecio(buscarProducto(l.id)) && l.cantidad > 0);
   },
   guardar(lineas) {
     memoria.guardar("carrito", lineas);
@@ -78,13 +81,16 @@ function estadoHtml(p) {
   if (p.precioAntes) return `<p class="estado oferta">Precio de oferta</p>`;
   return "";
 }
-const precioHtml = (p) => `${p.precioAntes ? `<s class="precio-antes">${dinero(p.precioAntes)}</s>` : ""}${dinero(p.precio)}`;
+const precioHtml = (p) => (sinPrecio(p) ? `<span class="a-consultar">Precio a consultar</span>` : `${p.precioAntes ? `<s class="precio-antes">${dinero(p.precioAntes)}</s>` : ""}${dinero(p.precio)}`);
+const unidadHtml = (p) => (sinPrecio(p) ? "" : p.unidad === "m²" ? "por m²" : p.unidad === "pieza" ? "por pieza" : p.unidad);
 
 /* ---------- Tarjeta de producto ---------- */
 function tarjeta(p, clase = "") {
   const enlace = `producto.html?p=${p.id}`;
   const boton = p.agotado
     ? `<span class="boton boton-linea boton-agotado" aria-disabled="true">Agotado</span>`
+    : p.opciones || sinPrecio(p)
+      ? `<a class="boton boton-linea" href="${enlace}">${sinPrecio(p) ? "Ver y pedir" : "Elegir y pedir"}</a>`
     : p.unidad === "m²"
       ? `<a class="boton boton-linea" href="${enlace}">Poner medidas</a>`
       : p.pideModelo
@@ -97,7 +103,8 @@ function tarjeta(p, clase = "") {
       </a>
       <div class="tarjeta-datos">
         <h3><a href="${enlace}">${p.nombre}</a></h3>
-        <p class="precio">${precioHtml(p)} <span>${p.unidad === "m²" ? "por m²" : p.unidad}</span></p>
+        ${p.lema ? `<p class="tarjeta-lema">${p.lema}</p>` : ""}
+        <p class="precio">${precioHtml(p)} <span>${unidadHtml(p)}</span></p>
         ${estadoHtml(p)}
         ${boton}
       </div>
@@ -167,7 +174,7 @@ const enlaceWhatsApp = (mensaje) => `https://wa.me/${EMPRESA.whatsapp}?text=${en
 document.addEventListener("click", (e) => {
   const boton = e.target.closest("[data-agregar]");
   if (!boton) return;
-  if (buscarProducto(boton.dataset.agregar).agotado) return;
+  if (buscarProducto(boton.dataset.agregar).agotado || sinPrecio(buscarProducto(boton.dataset.agregar))) return;
   carrito.agregar(boton.dataset.agregar);
   avisar(`${buscarProducto(boton.dataset.agregar).nombre}: agregado`);
 });

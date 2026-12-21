@@ -53,7 +53,7 @@ if (muestrario) {
   function elegirPiedra(p) {
     fondo.style.backgroundImage = `url('${p.textura}')`;
     $("#piedra-nombre").textContent = p.nombre;
-    $("#piedra-precio").textContent = `${dinero(p.precio)} por m²`;
+    $("#piedra-precio").textContent = sinPrecio(p) ? (p.lema || "Precio a consultar") : `${dinero(p.precio)} ${unidadHtml(p)}`;
     $("#piedra-enlace").href = `producto.html?p=${p.id}`;
     $$("button", muestrario).forEach((b) => b.setAttribute("aria-pressed", b.dataset.piedra === p.id));
   }
@@ -61,5 +61,5 @@ if (muestrario) {
     const boton = e.target.closest("[data-piedra]");
     if (boton) elegirPiedra(buscarProducto(boton.dataset.piedra));
   });
-  elegirPiedra(buscarProducto("marmol-marquina") || piedras[0]);
+  if (piedras.length) elegirPiedra(piedras[0]);
 }

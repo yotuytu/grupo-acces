@@ -4,7 +4,7 @@
 
 const deComputo = PRODUCTOS.filter((p) => p.linea === "computo");
 const deMarmol = PRODUCTOS.filter((p) => p.linea === "marmol");
-const planchas = deMarmol.filter((p) => p.unidad === "m²");
+const marmolConPrecio = conPrecio(deMarmol);
 const envioMinimo = Math.min(...ENTREGAS.filter((e) => e.precio > 0).map((e) => e.precio));
 
 /* ---------- Diálogo: cambia aquí las preguntas y respuestas ---------- */
@@ -16,7 +16,7 @@ const DIALOGO = [
   },
   {
     pregunta: "Mármol",
-    respuesta: `Tenemos planchas desde ${dinero(precioDesde(planchas))} el m² y hacemos trabajos a medida, como cocinas, mesas, lápidas y placas. Pones tus medidas y ves el precio al instante.`,
+    respuesta: `Tenemos piedra de mármol blanca y gris, pulida o sin pulir, en piezas de 1 a 2 cm de grosor. También hacemos trabajos a medida, como cocinas, mesas, lápidas y placas. Eliges la piedra, nos cuentas tu pedido y te respondemos por WhatsApp.`,
     enlace: "marmol.html", texto: "Ver mármol"
   },
   {
@@ -41,7 +41,7 @@ opciones.addEventListener("click", (e) => {
 
 /* ---------- Las dos líneas ---------- */
 $("#desde-computo").textContent = `Desde ${dinero(precioDesde(deComputo))}`;
-$("#desde-marmol").textContent = `Desde ${dinero(precioDesde(planchas))} el m²`;
+$("#desde-marmol").textContent = marmolConPrecio.length ? `Desde ${dinero(precioDesde(marmolConPrecio))}` : "Precio a consultar";
 
 /* ---------- Productos destacados ----------
    El primero de cada línea se muestra grande. */
